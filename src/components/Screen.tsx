@@ -1,19 +1,23 @@
 import { PropsWithChildren } from 'react';
-import { SafeAreaView, StyleSheet, ViewStyle } from 'react-native';
+import { ImageBackground, SafeAreaView, ViewStyle } from 'react-native';
+
+import { screenLayoutStyles } from '../styles/screenStyles';
+
+const background = require('../assets/images/backgrounds/backgound.png');
 
 type ScreenProps = PropsWithChildren<{
   style?: ViewStyle;
 }>;
 
 export function Screen({ children, style }: ScreenProps) {
-  return <SafeAreaView style={[styles.container, style]}>{children}</SafeAreaView>;
+  return (
+    <ImageBackground
+      source={background}
+      resizeMode="cover"
+      style={screenLayoutStyles.background}
+      imageStyle={screenLayoutStyles.backgroundImage}
+    >
+      <SafeAreaView style={[screenLayoutStyles.container, style]}>{children}</SafeAreaView>
+    </ImageBackground>
+  );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F8FAFC',
-    paddingHorizontal: 24,
-    paddingVertical: 32,
-  },
-});
